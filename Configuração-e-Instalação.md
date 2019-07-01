@@ -76,3 +76,44 @@ Obs: deste modo, há duas formas para inicializar a aplicação:
   *.log
 ```
 
+# Configuração do Servidor com o Express
+
+1. Criar a pasta _src_ em 'todo-app/backend'
+2. Criar o arquivo _loader.js_ em 'todo-app/backend/src'. O _loader_ é o arquivo que vai carregar os principais arquivos de configuração
+ 
+```
+   require('./config/server')
+```
+
+3. Criar a pasta _config_ em 'todo-app/backend/src'
+4. Criar o arquivo _server.js_ em 'todo-app/backend/src/config'
+
+```
+   const port = 3003
+
+   //faz o parser do corpo da requisição
+   const bodyParser =  require('body-parser')
+
+   const express = require('express')
+
+   //inicializa o express
+   const server = express()
+
+   //aplicação de middlewares para a requisição
+
+  //todas as requisições que chegarem no servidor que usam o padrão urlencoded, que é o padrão utilizado para a submissão 
+  //de formulários, independente da url, vão passar por esse middleware
+  //extended true significa que ele suporta mais tipos de dados do que o padrão do urlencoded  
+  server.use(bodyParser.urlencoded({extended: true}))
+  
+  server.use(bodyParser.json())
+
+  //registro da porta declarada
+  server.listen(port, function(){
+      console.log(`Backend is running on port ${port}`)
+  })
+```
+
+**Obs:** o _express_ é baseado no padrão _chain of responsability_
+
+
