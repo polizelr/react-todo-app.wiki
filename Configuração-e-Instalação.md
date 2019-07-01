@@ -45,3 +45,34 @@ npm i --save -E body-parser@1.15.2 express@4.14.0 mongoose@4.7.0 node-restful@0.
 ```
    "main": "src/loader.js"
 ```
+
+2. Alterar os _scripts_ 
+
+```
+ "scripts": {
+    "dev": "nodemon",
+    "production": "pm2 start src/loader.js --name todo-app"
+  },
+```
+
+Obs: deste modo, há duas formas para inicializar a aplicação:
+
+*  O comando abaixo invocará o _nodemon_ que é um _launcher_. O _nodemon_, além de reinicializar a aplicação quando ocorrer um erro, ele também reinicializa a aplicação sempre que houver mudança no arquivo
+
+```
+   npm run dev
+``` 
+
+*  O comando abaixo invocará o _PM2_ que é um _launcher_ mais apropriado para o ambiente de produção
+
+```
+   npm run production
+``` 
+
+3. Criar o .gitignore
+
+```
+  node_modules
+  *.log
+```
+
