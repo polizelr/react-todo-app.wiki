@@ -116,8 +116,27 @@ Obs: deste modo, há duas formas para inicializar a aplicação:
 
 **Obs:** o _express_ é baseado no padrão _chain of responsability_
 
+# Conexão com o banco de Dados
 
+1. Instalar o MongoDB
+2. Criar a pasta "_C:\data\db_"
+3. Adicionar o arquivo _database.js_ em "src/config"
 
+```
+   //mongoose é utilizado para fazer a conexão e o mapeamento dos objetos em js para os documentos que irão para o mongo 
+   const mongoose = require('mongoose')
+
+   //mongoose utilizará a api de promises do node
+   mongoose.Promise = global.Promise
+
+   module.exports = mongoose.connect('mongodb://localhost/todo')
+```
+
+4. Adicionar no arquivo "_src/loader.js_":
+
+```
+   require('./config/database')
+```
 
 
 
